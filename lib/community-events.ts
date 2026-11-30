@@ -4,7 +4,7 @@
  */
 export type CommunityEvent={
  slug:string; name:string; kind:"expo"|"class"; focus:"reborn-specific"|"includes-reborns"; focusEvidence:string; startDate:string; endDate:string;
- country:"United Kingdom"|"United States"|"Spain"|"Germany"; countryCode:"GB"|"US"|"ES"|"DE";
+ country:"United Kingdom"|"United States"|"Spain"|"Germany"|"Netherlands"|"Belgium"; countryCode:"GB"|"US"|"ES"|"DE"|"NL"|"BE";
  city:string; region:string; venue:string; streetAddress:string; postalCode:string;
  organiser:string; officialUrl:string; sourceUrl:string; description:string;
  highlights:readonly string[]; verifiedOn:string; featuredArtistSlug?:string;
@@ -75,7 +75,59 @@ export const communityEvents:readonly CommunityEvent[]=[
   description:"The tenth annual Kansas Doll Show brings reborn and silicone doll enthusiasts, artists, vendors and collectors together for a weekend in Wichita.",
   highlights:["Tenth-anniversary event","Artist and vendor exhibits","Collectors and doll-making community"],
   verifiedOn:"2026-10-14"
- }
+ },
+{
+  "slug": "the-big-event-den-bosch-2027",
+  "name": "The Big Event — Den Bosch",
+  "kind": "expo",
+  "focus": "includes-reborns",
+  "focusEvidence": "The organiser explicitly advertises reborn baby dolls alongside artist dolls, teddy bears and other collectibles.",
+  "startDate": "2027-03-06",
+  "endDate": "2027-03-06",
+  "country": "Netherlands",
+  "countryCode": "NL",
+  "city": "'s-Hertogenbosch",
+  "region": "North Brabant",
+  "venue": "Brabanthallen, Hall 6",
+  "streetAddress": "Diezekade 2",
+  "postalCode": "5222 AK",
+  "organiser": "Knots Events",
+  "officialUrl": "https://www.thebigevent.nl/",
+  "sourceUrl": "https://www.thebigevent.nl/",
+  "description": "A mixed doll and teddy bear fair in Den Bosch, with reborn dolls, artist dolls, Blythe, BJD and other collecting categories advertised by the organiser.",
+  "highlights": [
+    "Saturday 6 March, 10:00–17:00",
+    "Brabanthallen, Hall 6",
+    "Mixed doll fair including reborn artistry"
+  ],
+  "verifiedOn": "2026-11-30"
+},
+{
+  "slug": "the-big-event-hasselt-2027",
+  "name": "The Big Event — Hasselt",
+  "kind": "expo",
+  "focus": "includes-reborns",
+  "focusEvidence": "The official event website explicitly lists reborn baby dolls alongside other collectible dolls and teddy bears.",
+  "startDate": "2027-10-09",
+  "endDate": "2027-10-09",
+  "country": "Belgium",
+  "countryCode": "BE",
+  "city": "Hasselt",
+  "region": "Limburg",
+  "venue": "Trixxo Arena",
+  "streetAddress": "Gouverneur Verwilghensingel 70",
+  "postalCode": "3500",
+  "organiser": "Knots Events",
+  "officialUrl": "https://www.thebigevent.be/",
+  "sourceUrl": "https://www.thebigevent.be/",
+  "description": "A mixed doll and teddy bear fair in Hasselt with reborn dolls among the advertised categories. The official event site confirms 9 October 2027; an earlier third-party diary lists a different date.",
+  "highlights": [
+    "Saturday 9 October, 10:00–17:00",
+    "Trixxo Arena, Hasselt",
+    "Mixed doll fair including reborn artistry"
+  ],
+  "verifiedOn": "2026-11-30"
+}
 ];
 /** The event's confirmed focus, not an assumption based on its name. */
 export function eventFocusLabel(event:Pick<CommunityEvent,"focus">){
