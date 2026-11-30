@@ -316,5 +316,158 @@ export const editCommunityFeatures:EditArticle[]=[
       }
     ],
     "sourceNote": "Educational overview only. Material-specific painting, curing and care methods depend on individual manufacturers and artists; do not substitute generic instructions."
+  },
+  {
+    "slug": "daris-madrid-2026-seren-fourteen-stories",
+    "category": "THE COMMUNITY DESK",
+    "title": "One sculpt, fourteen stories: the art of reborning in Madrid",
+    "deck": "DARIS put a single sculpt at the centre of a fairytale-inspired collection. The result is a rather perfect lesson in creative authorship.",
+    "metaDescription": "Discover the story behind Seren by Estíbaliz Alonso, the fourteen fairytale-inspired reborns announced for Madrid's DARIS doll show in November 2026.",
+    "published": "2026-11-30",
+    "readingMinutes": 4,
+    "accent": "plum",
+    "lead": "Fourteen reborns, one original sculpt and a whole library of fairytales. Madrid's DARIS fair offered a premise that makes us want to put down the shopping basket and look at the art properly. Darling, the sculpt is only the beginning.",
+    "sections": [
+      {
+        "heading": "Madrid's rather enchanting premise",
+        "paragraphs": [
+          "The nineteenth DARIS Dolls and Reborn International Show was scheduled for 28–29 November 2026 at RafaelHoteles Atocha in Madrid. Contemporary Spanish coverage described a collection of fourteen fairytale-inspired dolls prepared from Seren, an original sculpt by Estíbaliz Alonso, for an advertised raffle.",
+          "The concept, called Érase una vez… Seren in local coverage, deliberately gave different artists the same starting point. Reports mentioned characters such as the Little Mermaid. We have not independently confirmed the complete line-up of interpretations or the raffle outcome."
+        ]
+      },
+      {
+        "heading": "Same face, wildly different creative decisions",
+        "paragraphs": [
+          "A sculpt establishes the underlying anatomy, expression and proportions. A reborn artist then makes choices about colour, hair, texture, finish, styling and presentation. A shared sculpt makes those choices particularly visible, because the viewer can compare interpretations rather than entirely different forms.",
+          "Think of it as a conversation between the sculptor and the makers who finish the work. The common source deserves accurate credit, but so does the individual artist responsible for each finished piece. Neither contribution needs to disappear behind the other."
+        ]
+      },
+      {
+        "heading": "A collection without a compulsory purchase",
+        "paragraphs": [
+          "Try looking at several finished versions of the same original sculpt before deciding which appeals to you. Notice where paint and styling change your impression of the face. Consider how much personality a carefully selected costume can bring to an otherwise familiar expression.",
+          "Reborna exists to help you trace those connections: from original sculpt to maker, from kit to artistic interpretation. Madrid's announced collection is a particularly lovely reminder that collecting can begin with looking, not buying."
+        ]
+      }
+    ],
+    "related": [
+      {
+        "label": "Explore original sculpt kits",
+        "href": "/real-kits/"
+      },
+      {
+        "label": "Meet the original sculptors",
+        "href": "/artists/"
+      },
+      {
+        "label": "Find more doll exhibitions",
+        "href": "/events/"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "label": "Europa Press: DARIS programme and Seren collection",
+        "url": "https://www.europapress.es/madrid/noticia-madrid-llena-bebes-hiperrealistas-fin-semana-feria-70-expositores-sorteo-14-munecos-20261125122459.html"
+      },
+      {
+        "label": "Interés Madrid: the fairytale theme",
+        "url": "https://masinteresmadrid.com/noticia/24992/"
+      },
+      {
+        "label": "Telemadrid: DARIS show preview",
+        "url": "https://www.telemadrid.es/ocio-planes-madrid/arte-bebes-hiperrealistas-vuelve-madrid_1_2840820.html"
+      }
+    ],
+    "sourceNote": "Sources checked 30 November 2026. This is commentary on the documented exhibition concept and announced programme, not an eyewitness review. No event photography, attendance totals or raffle results are claimed."
+  },
+  {
+    "slug": "european-reborn-doll-show-calendar-2027",
+    "category": "THE COMMUNITY DESK",
+    "title": "The 2027 European reborn doll show diary: dates worth watching",
+    "deck": "A collector's early look at the European diary, with confirmed dates separated from the tempting leads that still need a second source.",
+    "metaDescription": "Plan your 2027 European reborn doll show visits with confirmed dates in Germany and the Netherlands, plus developing event leads in Spain and Belgium.",
+    "published": "2026-11-30",
+    "readingMinutes": 5,
+    "accent": "sage",
+    "lead": "If your 2027 diary has room for a little international doll-related mischief, there are already some interesting dates to circle. But before we book a flight for a face made of vinyl, let's separate confirmed plans from a very promising rumour.",
+    "sections": [
+      {
+        "heading": "March: two different reasons to leave the house",
+        "paragraphs": [
+          "The municipal programme in Weißenfels, Germany, lists its dedicated Reborn-Event on 6–7 March 2027 at the Kulturhaus. Its focus is realistic doll artistry rather than the full universe of collectible toys, which makes it an appealing option for someone interested in the specific craft.",
+          "On Saturday 6 March, the Dutch organiser lists The Big Event at Brabanthallen in ’s-Hertogenbosch. Reborn dolls appear among its advertised categories alongside other dolls and teddy bears. It is a broader fair, so choose according to the kind of day you actually want."
+        ]
+      },
+      {
+        "heading": "Spring and summer: the dates we are watching",
+        "paragraphs": [
+          "A trade-fair directory lists the international doll, bear and art fair in Eschhofen on 17–18 April 2027. The Sonneberg and Neustadt doll-festival organisers also advertise a 2027 festival; exact programme details and relevant reborn participation still deserve a fresh check.",
+          "A participating artist's calendar lists a Zaragoza reborn show on 5–6 June 2027. That is a useful lead, not a substitute for a direct organiser announcement. We are not presenting venue details, opening hours or ticket prices until they can be substantiated."
+        ]
+      },
+      {
+        "heading": "Belgium: one date deserves an asterisk",
+        "paragraphs": [
+          "Knots Events currently lists its Hasselt edition of The Big Event on 9 October 2027. An artist calendar instead lists 19 September. Rather than choose the date we like best, we are flagging the discrepancy and recommending that collectors check the organiser before booking.",
+          "A diary is only as useful as its evidence. Reborna distinguishes a confirmed dedicated reborn gathering from a mixed event with reborn exhibitors, and both from an announcement that still needs verification. The events directory is the place to check the latest sourced listings."
+        ]
+      },
+      {
+        "heading": "A collector's sensible little checklist",
+        "paragraphs": [
+          "Before making travel plans, confirm the event date, venue, ticket conditions, accessibility and whether the makers you hope to meet have actually announced their attendance. A show featuring reborns does not guarantee that a particular artist will be there.",
+          "Leave a little room to discover someone new. Ask about original sculpt credits, compare finishes and enjoy the conversation. A beautiful day at a show does not have to end with a suitcase containing another tiny person."
+        ]
+      }
+    ],
+    "related": [
+      {
+        "label": "Browse confirmed events",
+        "href": "/events/"
+      },
+      {
+        "label": "Weißenfels — confirmed event details",
+        "href": "/events/weissenfels-reborn-event-2027/"
+      },
+      {
+        "label": "Explore the collector calendar",
+        "href": "/calendar/"
+      },
+      {
+        "label": "Discover original sculpt kits",
+        "href": "/real-kits/"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "label": "The Big Event organiser",
+        "url": "https://www.thebigevent.nl/"
+      },
+      {
+        "label": "Weißenfels municipal event programme",
+        "url": "https://weissenfels-erlebnis.de/Entdecken-/Veranstaltungen/4-REBORN-EVENT.php?FID=3720.260315.1&ModID=11"
+      },
+      {
+        "label": "Knots Events organiser diary",
+        "url": "https://knotsevents.nl/"
+      },
+      {
+        "label": "Kommers Reborn Art exhibition diary",
+        "url": "https://kommersrebornart.com/information/event-schedule/"
+      },
+      {
+        "label": "Silvia Creations show diary",
+        "url": "https://silviacreations.com/index.html"
+      },
+      {
+        "label": "Eschhofen fair directory",
+        "url": "https://www.messen.de/de/23029/limburg/internationale-puppen-baeren-und-kunst-boerse/info"
+      },
+      {
+        "label": "International Doll Festival Neustadt",
+        "url": "https://www.puppenfestival-neustadt.com/"
+      }
+    ],
+    "sourceNote": "Source review 30 November 2026. Zaragoza, Eschhofen, Sonneberg and conflicting Hasselt details remain research leads; this is not a definitive list of all European events. No ticket prices or attendance inferred."
   }
 ];
