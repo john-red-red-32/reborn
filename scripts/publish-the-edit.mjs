@@ -14,7 +14,7 @@ const manifest=load('lib/edit-release.json');
 const todayArg=process.argv.find(x=>x.startsWith('--date='));
 const day=todayArg?todayArg.slice('--date='.length):new Date().toISOString().slice(0,10);
 if(!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error('Expected a UTC ISO date');
-if(schedule.articles.length!==20||manifest.released.length<5)throw Error('Incorrect editorial publication queue');
+if(schedule.articles.length<20||manifest.released.length<5)throw Error('Incorrect editorial publication queue');
 const plan=new Map();
 for(const item of schedule.articles){
  if(!/^[a-z0-9-]+$/.test(item.slug)||!/^2026-(11|12)-\d{2}$/.test(item.date)||plan.has(item.slug))throw Error('Invalid scheduled article: '+item.slug);
@@ -27,7 +27,7 @@ const newSlugs=due.filter(slug=>!published.has(slug));
 if(process.argv.includes('--check')){
  if(schedule.articles.filter(x=>x.date==='2026-11-09').length!==5)throw Error('Expected exactly five launch stories');
  if(schedule.articles.at(-1)?.date>'2026-12-14')throw Error('Publication schedule exceeds 35 days');
- console.log('PASS: 20 planned articles, 5 launch slots; '+newSlugs.length+' currently due but not released');
+ console.log('PASS: '+schedule.articles.length+' planned articles, 5 launch slots; '+newSlugs.length+' currently due but not released');
  process.exit(0);
 }
 if(process.argv.includes('--dry-run')){console.log(JSON.stringify({today:day,due:newSlugs}));process.exit(0);}

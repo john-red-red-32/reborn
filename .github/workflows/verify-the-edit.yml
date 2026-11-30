@@ -1,7 +1,7 @@
 name: Verify The Edit editorial launch
 on:
   push:
-    branches: [feature/the-edit-events-seo-20-articles-20261109, main]
+    branches: [feature/the-edit-events-seo-20-articles-20261109, main, 'editorial/**']
     paths:
       - 'lib/edit-*.ts'
       - 'lib/edit-*.json'
@@ -27,7 +27,7 @@ jobs:
       - name: Validate dated publication schedule, content and source architecture
         run: |
           node --check scripts/publish-the-edit.mjs
-          node scripts/publish-the-edit.mjs --check --date=2026-11-09
+          node scripts/publish-the-edit.mjs --check
           node --test tests/the-edit-publishing.test.mjs
       - name: Install dependency tree
         run: npm install --no-audit --no-fund
@@ -50,8 +50,4 @@ jobs:
           test -f out/the-edit/basildon-doll-show-2026-collector-field-notes/index.html
           test -f out/the-edit/nikki-johnston-sculptor-collector-spotlight/index.html
           test -f out/the-edit/yophi-orlando-2026-artistry-beyond-showroom/index.html
-          test ! -e out/the-edit/west-coast-doll-show-2027-bonnie-brown-ontario/index.html
-          test ! -e out/the-edit/kansas-doll-show-2027-ten-years-of-making/index.html
-          grep -q 'basildon-doll-show-2026-collector-field-notes' out/sitemap.xml
-          if grep -q 'west-coast-doll-show-2027-bonnie-brown-ontario' out/sitemap.xml; then exit 1; fi
-          echo 'PASS: initial five published as HTML, future editorial URLs remain unpublished and absent from sitemap.'
+          node --input-type=module -e 'import fs from "node:fs"; const plan=JSON.parse(fs.readFileSync("lib/edit-schedule.json")).articles; const released=new Set(JSON.parse(fs.readFileSync("lib/edit-release.json")).released); const sitemap=fs.readFileSync("out/sitemap.xml","utf8"); for (const {slug} of plan) { const expected=released.has(slug); if(fs.existsSync(`out/the-edit/${slug}/index.html`)!==expected || sitemap.includes(`/the-edit/${slug}/`)!==expected) throw Error(`Editorial release mismatch: ${slug}`); } console.log("PASS: release manifest matches HTML and sitemap")'

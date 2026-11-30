@@ -16,8 +16,8 @@ function articleFile(name){
 const all=types.flatMap(articleFile);
 const schedule=json("lib/edit-schedule.json").articles;
 const published=json("lib/edit-release.json").released;
-test("exactly 20 new Felix stories with distinct source-aware SEO identities",()=>{
- assert.equal(all.length,20);
+test("Felix stories with distinct source-aware SEO identities",()=>{
+ assert.equal(all.length,schedule.length);
  assert.equal(new Set(all.map(x=>x.slug)).size,20);
  assert.equal(new Set(all.map(x=>x.title)).size,20);
  for(const a of all){
@@ -32,18 +32,19 @@ test("exactly 20 new Felix stories with distinct source-aware SEO identities",()
   assert.ok(!/https?:\/\//.test(a.lead),a.slug+": no raw links in prose");
  }
 });
-test("five go-live stories and 15 future releases, no hidden pages early",()=>{
+test("scheduled releases are unique, known and not released early",()=>{
  const slugs=new Set(all.map(a=>a.slug));
- assert.equal(schedule.length,20);
- assert.equal(published.length,5);
- assert.equal(new Set(published).size,5);
+ assert.ok(schedule.length>=20);
+ assert.ok(published.length>=5);
+ assert.equal(new Set(published).size,published.length);
+ const cutoff=json("lib/edit-release.json").updated;
  assert.equal(schedule.filter(a=>a.date==="2026-11-09").length,5);
  for(const item of schedule){
   assert.ok(slugs.has(item.slug),"scheduled unknown "+item.slug);
   assert.equal(all.find(a=>a.slug===item.slug)?.published,item.date);
-  if(item.date>"2026-11-09")assert.ok(!published.includes(item.slug),"future page released early: "+item.slug);
+  if(item.date>cutoff)assert.ok(!published.includes(item.slug),"future page released early: "+item.slug);
  }
- for(const slug of published)assert.ok(schedule.some(a=>a.slug===slug&&a.date==="2026-11-09"));
+ for(const slug of published)assert.ok(schedule.some(a=>a.slug===slug&&a.date<=cutoff));
  assert.equal(schedule.at(-1).date,"2026-12-14");
 });
 test("every verified event has dedicated sourced editorial context or documented historical handling",()=>{
