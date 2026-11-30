@@ -408,7 +408,7 @@ export const editCommunityFeatures:EditArticle[]=[
       {
         "heading": "Belgium: one date deserves an asterisk",
         "paragraphs": [
-          "Knots Events currently lists its Hasselt edition of The Big Event on 9 October 2027. An artist calendar instead lists 19 September. Rather than choose the date we like best, we are flagging the discrepancy and recommending that collectors check the organiser before booking.",
+          "Both the dedicated Hasselt event website and Knots Events confirm Saturday 9 October 2027 at Trixxo Arena, with advertised hours of 10:00–17:00. An artist diary lists 19 September instead; use the current organiser date, and reconfirm before making travel arrangements.",
           "A diary is only as useful as its evidence. Reborna distinguishes a confirmed dedicated reborn gathering from a mixed event with reborn exhibitors, and both from an announcement that still needs verification. The events directory is the place to check the latest sourced listings."
         ]
       },
@@ -436,6 +436,14 @@ export const editCommunityFeatures:EditArticle[]=[
       {
         "label": "Discover original sculpt kits",
         "href": "/real-kits/"
+      },
+      {
+        "label": "Den Bosch — verified event",
+        "href": "/events/the-big-event-den-bosch-2027/"
+      },
+      {
+        "label": "Hasselt — verified event",
+        "href": "/events/the-big-event-hasselt-2027/"
       }
     ],
     "sourceLinks": [
@@ -466,8 +474,12 @@ export const editCommunityFeatures:EditArticle[]=[
       {
         "label": "International Doll Festival Neustadt",
         "url": "https://www.puppenfestival-neustadt.com/"
+      },
+      {
+        "label": "Hasselt official event website",
+        "url": "https://www.thebigevent.be/"
       }
     ],
-    "sourceNote": "Source review 30 November 2026. Zaragoza, Eschhofen, Sonneberg and conflicting Hasselt details remain research leads; this is not a definitive list of all European events. No ticket prices or attendance inferred."
+    "sourceNote": "Source review 30 November 2026. Zaragoza, Eschhofen and Sonneberg remain research leads. The official Hasselt site and organiser diary agree on 9 October, superseding a conflicting artist calendar. No ticket prices or attendance inferred."
   }
 ];
