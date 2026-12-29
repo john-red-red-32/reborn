@@ -4,7 +4,7 @@ Free replacement for Windsor.ai's Search Console + GA4 reporting pipeline.
 
 ## Destination
 
-Private Google Sheet: https://docs.google.com/spreadsheets/d/1XqbJuHwRYffSK6C9Dbpdcl1nR7tQrebJ2m1bjebz358/edit
+Private Google Sheet: open the Reborna Search Intelligence workbook in the connected owner's Drive.
 
 ## One-time Google authorisation
 
@@ -14,7 +14,7 @@ Private Google Sheet: https://docs.google.com/spreadsheets/d/1XqbJuHwRYffSK6C9Db
 4. Save both files. Select **`installReborna`** from the function dropdown and press **Run**. Review and approve Google's OAuth consent using an account that can read `sc-domain:reborna.co` and GA4 property `559095900`.
 5. Read the `Run Log` sheet. Import errors are source-specific. The schedule then refreshes the most recent complete days automatically each morning (Europe/London timezone).
 
-**Important:** The connected ChatGPT Google Drive account is `healthpharma1111@gmail.com`. That account must also have read permissions for the Google Search Console domain property and the GA4 property, otherwise authorise the script with an account that does. Google APIs may need to be enabled for the Apps Script project's Google Cloud project if the first attempt reports an API-disabled error.
+**Important:** The account authorising Apps Script must have read access to both the Search Console domain property and the GA4 property. Grant access to the account that owns this workbook if necessary. Google APIs may need to be enabled for the Apps Script project's Google Cloud project if the first attempt reports an API-disabled error.
 
 ## Data and interpretation
 
