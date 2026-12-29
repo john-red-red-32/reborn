@@ -17,6 +17,7 @@ const REBORNA_TABS = Object.freeze({
   gaDaily: 'GA4 Daily',
   gaPages: 'GA4 Pages',
   gaCountries: 'GA4 Countries',
+  gaWeekly: 'GA4 Weekly',
   log: 'Run Log',
   config: 'Config'
 });
@@ -97,10 +98,34 @@ function refreshRebornaInternal_(historical) {
       }
     }
 
+    // Weekly GA4 totals are queried WITHOUT a date dimension so activeUsers
+    // and totalUsers are genuinely distinct over each full seven-day period.
+    // Summing daily users would overcount returning visitors.
+    try {
+      const weekday = new Date().getUTCDay();
+      const mostRecentSundayOffset = weekday === 0 ? -7 : -weekday;
+      const weeks = historical ? Math.min(20, Math.ceil(days / 7) + 1) : 3;
+      const weeklyRows = [];
+      for (let i = 0; i < weeks; i++) {
+        const weekEnd = utcDateOffset_(mostRecentSundayOffset - 7 * i);
+        const weekStart = shiftIsoDate_(weekEnd, -6);
+        const figures = fetchAnalyticsWeekly_(cfg.gaProperty, weekStart, weekEnd);
+        if (figures) weeklyRows.push([sheetDate_(weekStart), sheetDate_(weekEnd), ...figures]);
+      }
+      replaceWeeklyRows_(ss.getSheetByName(REBORNA_TABS.gaWeekly), weeklyRows);
+      recordRun_(ss, REBORNA_TABS.gaWeekly, 'SUCCESS',
+        utcDateOffset_(mostRecentSundayOffset), weeklyRows.length,
+        'Unique active/total users queried directly for each whole week, not summed from daily users.');
+      results.push({source: REBORNA_TABS.gaWeekly, ok: true});
+    } catch (error) {
+      recordRun_(ss, REBORNA_TABS.gaWeekly, 'ERROR', '', 0, safeError_(error));
+      results.push({source: REBORNA_TABS.gaWeekly, ok: false});
+    }
+
     const errors = results.filter(result => !result.ok).map(result => result.source);
     ss.getSheetByName(REBORNA_TABS.config).getRange('B10').setValue(
       errors.length ? 'PARTIAL — check Run Log: ' + errors.join(', ') :
-        'CONNECTED — all 7 Google imports completed ' + Utilities.formatDate(new Date(), 'Europe/London', 'dd MMM yyyy HH:mm')
+        'CONNECTED — all 8 Google imports completed ' + Utilities.formatDate(new Date(), 'Europe/London', 'dd MMM yyyy HH:mm')
     );
     if (errors.length === results.length) {
       throw new Error('No Google source could be imported. Open Run Log; confirm your Google account has Search Console/GA4 access and both APIs are enabled.');
@@ -136,7 +161,7 @@ function fetchSearchConsole_(site, startDate, endDate, dimensions) {
   for (let offset = 0; offset <= 100000; offset += limit) {
     const payload = {
       startDate, endDate, dimensions, rowLimit: limit, startRow: offset,
-      searchType: 'web', dataState: 'final'
+      type: 'web', dataState: 'final'
     };
     const response = googlePost_(endpoint, payload);
     const batch = response.rows || [];
@@ -178,6 +203,41 @@ function fetchAnalytics_(property, startDate, endDate, dimensions, metrics) {
     if (batch.length < limit) return rows;
   }
   throw new Error('GA4 report exceeded row limit: reduce import window in Config.');
+}
+
+function fetchAnalyticsWeekly_(property, startDate, endDate) {
+  const endpoint = 'https://analyticsdata.googleapis.com/v1beta/properties/' +
+    encodeURIComponent(property) + ':runReport';
+  const metrics = ['activeUsers', 'totalUsers', 'sessions', 'screenPageViews', 'engagedSessions'];
+  const report = googlePost_(endpoint, {
+    dateRanges: [{startDate, endDate}], metrics: metrics.map(name => ({name})),
+    keepEmptyRows: false
+  });
+  if (!report.rows || !report.rows.length) return null;
+  return (report.rows[0].metricValues || []).map(value => Number(value.value || 0));
+}
+
+function replaceWeeklyRows_(sheet, newRows) {
+  if (!sheet) throw new Error('GA4 Weekly tab is missing.');
+  const width = sheet.getLastColumn(), last = sheet.getLastRow();
+  const previous = last > 1 ? sheet.getRange(2, 1, last - 1, width).getValues() : [];
+  const replacedWeeks = new Set(newRows.map(row => normaliseSheetDate_(row[0])));
+  const kept = previous.filter(row => row[0] && !replacedWeeks.has(normaliseSheetDate_(row[0])));
+  const all = kept.concat(newRows).sort((a,b) => a[0].getTime() - b[0].getTime());
+  if (last > 1) sheet.getRange(2, 1, last - 1, width).clearContent();
+  if (all.length) {
+    if (sheet.getMaxRows() < all.length + 1) {
+      sheet.insertRowsAfter(sheet.getMaxRows(), all.length + 1 - sheet.getMaxRows());
+    }
+    sheet.getRange(2, 1, all.length, width).setValues(all);
+    sheet.getRange(2, 1, all.length, 2).setNumberFormat('yyyy-mm-dd');
+  }
+}
+
+function shiftIsoDate_(iso, days) {
+  const date = new Date(iso + 'T12:00:00Z');
+  date.setUTCDate(date.getUTCDate() + days);
+  return Utilities.formatDate(date, 'Etc/UTC', 'yyyy-MM-dd');
 }
 
 function googlePost_(url, payload) {
