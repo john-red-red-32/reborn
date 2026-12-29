@@ -19,7 +19,7 @@ Private Google Sheet: open the Reborna Search Intelligence workbook in the conne
 ## Data and interpretation
 
 - `GSC Daily`, `GSC Pages`, `GSC Queries`, `GSC Countries`: Search Console clicks, impressions, CTR and position. The API withholds some low-volume/anonymised queries. Data is fetched with `dataState: final` and a 3-day safety lag; Monday's report must not call the immediately preceding seven days a *complete* Google week if Sunday's GSC data is not yet available.
-- `GA4 Daily`, `GA4 Pages`, `GA4 Countries`: user/session/pageview figures (subject to consent mode and Google data processing); GA4 metrics are not interchangeable with Cloudflare analytics.
+- `GA4 Daily`, `GA4 Pages`, `GA4 Countries`, `GA4 Weekly`: user/session/pageview figures (subject to consent mode and Google data processing); GA4 metrics are not interchangeable with Cloudflare analytics.
 - `Cloudflare Weekly`: historical Cloudflare browser estimates previously verified via the connected account, separated from raw bot-mixed requests; future records can be added by the ChatGPT reporting task.
 - `Overview`: weekly comparisons calculated from the Google sources. Blank means uncollected, not zero. Check completeness before using a comparison.
 - `Run Log`: per-source success or error messages, no Google credentials logged.
@@ -31,3 +31,5 @@ Only Google OAuth is used. No Google API keys, service-account JSON or long-live
 ## Maintenance
 
 The script is version-controlled in this repository. If the GA4 Data API or Search Console API returns an API-disabled error, enable that API for the Google Cloud project behind this Apps Script (Google's own console), then run `refreshRebornaHistorical` again.
+
+Weekly GA4 active/total users are queried over each full week separately. Daily unique-user counts must never be summed and presented as unique people for a whole week.
